@@ -125,7 +125,8 @@ main { padding-top: var(--header-h); }
 .confianza .icono { color: var(--bosque); }
 .hero__imagen { position: relative; isolation: isolate; }
 .hero__foto { width: 100%; aspect-ratio: 460 / 560; object-fit: cover; object-position: 50% 45%; border-radius: 230px 230px var(--radio) var(--radio); }
-.hero__flor { position: absolute; width: 200px; height: 200px; top: -32px; right: -72px; opacity: .55; z-index: -1; }
+/* La flor va en el espacio libre entre el texto y la foto, sin tocar la foto. */
+.hero__flor { position: absolute; width: 160px; height: 160px; top: 4px; left: -196px; opacity: .6; }
 /* El sello va debajo de la foto: nada tapa la imagen. */
 .sello { position: relative; display: flex; align-items: center; gap: 16px; width: fit-content; margin: 20px auto 0; background: var(--crema); padding: 14px 24px; border: 1px solid var(--borde); border-radius: 16px; }
 .sello img { width: 40px; height: 40px; }
@@ -259,6 +260,11 @@ main { padding-top: var(--header-h); }
 
 .barra-reserva { display: none; }
 
+/* El botón flotante de WhatsApp no puede tapar la foto ni el sello en pantallas medianas. */
+@media (min-width: 761px) and (max-width: 1439px) {
+  .hero__grilla { padding-right: 72px; }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1180px) {
   .display { font-size: 84px; }
@@ -266,6 +272,7 @@ main { padding-top: var(--header-h); }
   .titulo { font-size: 50px; }
   .hero__grilla { grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; }
   .nav { gap: 24px; }
+  .hero__flor { display: none; }
   .trat { grid-template-columns: 1fr 1fr; }
   .otros { grid-column: 1 / -1; }
   .proto, .sobre { grid-template-columns: minmax(0, 1fr) 300px; }
@@ -305,7 +312,7 @@ main { padding-top: var(--header-h); }
   .botones .boton { width: 100%; }
   .confianza { flex-direction: column; gap: 8px; }
   .hero__imagen { padding: 0 8px; }
-  .hero__flor { width: 120px; height: 120px; top: -20px; right: -16px; }
+  .hero__flor { display: block; position: static; width: 72px; height: 72px; margin: 0 auto 24px; }
   .sello { width: auto; margin-top: 16px; padding: 12px 16px; gap: 12px; }
   .sello img { width: 32px; height: 32px; }
   .sello p { font-size: 18px; }
