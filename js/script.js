@@ -170,8 +170,18 @@
   if (saludo && window.matchMedia('(min-width: 761px)').matches) {
     var visto = false;
     try { visto = sessionStorage.getItem('sb-saludo') === '1'; } catch (e) {}
+    // El saludo sale a los 3 s, pero recién cuando la foto del hero ya no está detrás (no la tapa).
+    var listo = false;
+    function intentarSaludo() {
+      if (visto || !listo || !saludo.hidden) return;
+      if (window.scrollY > hero.offsetHeight * 0.8) {
+        saludo.hidden = false;
+        window.removeEventListener('scroll', intentarSaludo);
+      }
+    }
     if (!visto) {
-      setTimeout(function () { saludo.hidden = false; }, 3000);
+      setTimeout(function () { listo = true; intentarSaludo(); }, 3000);
+      window.addEventListener('scroll', intentarSaludo, { passive: true });
     }
     saludo.querySelector('.wa-flotante__cerrar').addEventListener('click', function () {
       saludo.hidden = true;
